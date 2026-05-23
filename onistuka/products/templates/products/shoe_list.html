@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="py-10 px-8 md:px-20 bg-white">
+  <h2 class="text-4xl font-bold text-center mb-8">Shop All Shoes</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+    {% for shoe in shoes %}
+      <div class="bg-gray-100 rounded-lg p-4 shadow-md hover:shadow-lg transition">
+        <a href="{% url 'shoe-detail' shoe.id %}">
+          <img src="{{ shoe.image.url }}" alt="{{ shoe.name }}" class="w-full h-64 object-cover rounded-md mb-4">
+          <h3 class="text-xl font-semibold">{{ shoe.name }}</h3>
+          <p class="text-gray-600">{{ shoe.category|title }}</p>
+          <p class="text-gray-800 font-bold">₹{{ shoe.price }}</p>
+        </a>
+      </div>
+    {% empty %}
+      <p class="text-center col-span-3">No shoes available.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

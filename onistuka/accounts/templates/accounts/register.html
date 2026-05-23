@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center bg-white px-4 py-8">
+  <div class="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-10 shadow-lg p-6 rounded-lg border">
+
+    <!-- Form Side -->
+    <div>
+      <h2 class="text-3xl font-bold mb-6">Create New Customer Account</h2>
+
+      <form method="POST" novalidate>
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label>First Name <span class="text-red-500">*</span></label>
+            {{ form.first_name.errors }}
+            {{ form.first_name }}
+          </div>
+          <div>
+            <label>Last Name <span class="text-red-500">*</span></label>
+            {{ form.last_name.errors }}
+            {{ form.last_name }}
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <label>Email Address <span class="text-red-500">*</span></label>
+          {{ form.email.errors }}
+          {{ form.email }}
+        </div>
+
+        <div class="mt-4">
+          <label>Username <span class="text-red-500">*</span></label>
+          {{ form.username.errors }}
+          {{ form.username }}
+        </div>
+
+        <div class="mt-4">
+          <label>Password <span class="text-red-500">*</span></label>
+          {{ form.password1.errors }}
+          {{ form.password1 }}
+        </div>
+
+        <div class="mt-4">
+          <label>Confirm Password <span class="text-red-500">*</span></label>
+          {{ form.password2.errors }}
+          {{ form.password2 }}
+        </div>
+
+        <div class="mt-6">
+          <button type="submit" class="w-full bg-black text-white py-2 rounded hover:bg-gray-800">
+            Create Account
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Image Side -->
+    <div class="hidden md:block">
+      <img src="{% static 'images/register_banner.jpg' %}" alt="Register Banner" class="rounded-lg shadow-md w-full h-full object-cover">
+    </div>
+
+  </div>
+</div>
+{% endblock %}

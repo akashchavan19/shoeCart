@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Onistuka</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white text-gray-900">
+
+    <!-- Navbar -->
+    <header class="bg-black text-white p-4 flex justify-between items-center">
+        <a href="{% url 'home' %}" class="text-white font-bold text-xl">Onistuka</a>
+
+        <nav class="space-x-4">
+            <a href="{% url 'shoe-list' %}" class="text-white hover:text-gray-400">Shoes</a>
+            <a href="{% url 'men-shoes' %}" class="hover:text-blue-500">Men</a>
+            <a href="{% url 'women-shoes' %}" class="hover:text-pink-500">Women</a>
+        </nav>
+
+        <div class="flex space-x-4 items-center">
+            <!-- Search box -->
+            <form action="{% url 'shoe-search' %}" method="get">
+                <input type="text" name="q" placeholder="Search" class="px-2 py-1 rounded text-black" />
+            </form>
+
+            <!-- Cart Link -->
+            <a href="{% url 'view-cart' %}" class="text-white hover:text-gray-300 px-3 py-2">
+                🛒 Cart
+            </a>
+
+            <!-- Account Links -->
+            {% if user.is_authenticated %}
+    <span class="text-sm text-gray-200">Hi, {{ user.username }}</span>
+    <form method="POST" action="{% url 'logout' %}" class="inline">
+        {% csrf_token %}
+        <button type="submit" class="text-red-400 hover:text-red-600">Logout</button>
+    </form>
+{% else %}
+    <a href="{% url 'login' %}" class="text-green-400 hover:text-green-600">Login</a>
+    <a href="{% url 'register' %}" class="text-yellow-400 hover:text-yellow-600">Register</a>
+{% endif %}
+        </div>
+    </header>
+
+    <!-- Page Content -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 text-center text-sm text-gray-600 p-4 mt-10">
+        © 2025 Onistuka. All rights reserved.
+    </footer>
+
+</body>
+</html>

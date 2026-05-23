@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto mt-8 space-y-6">
+  <h1 class="text-3xl font-bold mb-6">Your Cart</h1>
+
+  {% if cart_items %}
+    {% for item in cart_items %}
+      <div class="flex flex-col md:flex-row items-start justify-between bg-white shadow-md p-4 rounded-md">
+        <!-- Image -->
+        <div class="flex items-center gap-4">
+          <img src="{{ item.shoe.image.url }}" alt="{{ item.shoe.name }}" class="w-32 h-32 object-cover rounded-md">
+
+          <!-- Shoe Info -->
+          <div>
+            <h2 class="font-bold text-lg">{{ item.shoe.name }}</h2>
+            <p class="text-sm text-gray-500">Sold by: Onistuka Pvt Ltd</p>
+
+            <!-- Size & Quantity -->
+            <div class="mt-2 flex gap-4">
+              <label class="text-sm">
+                Size:
+                <select class="border rounded px-2 py-1 text-sm">
+                  {% for size in item.shoe.get_size_list %}
+                    <option value="{{ size }}">{{ size }}</option>
+                  {% endfor %}
+                </select>
+              </label>
+
+              <label class="text-sm">
+                Qty:
+                <select class="border rounded px-2 py-1 text-sm">
+                  <option selected>{{ item.quantity }}</option>
+                  <option>1</option>
+                  <option>2</option>
+                  <option>3</option>
+                </select>
+              </label>
+
+            
+            </div>
+          </div>
+        </div>
+
+        <!-- Price & Remove -->
+        <div class="mt-4 md:mt-0 flex flex-col items-end justify-between h-full">
+          <button onclick="window.location.href='{% url 'remove-from-cart' item.id %}'" class="text-xl text-gray-500 hover:text-red-600">&times;</button>
+          <p class="text-xl font-semibold mt-2">₹{{ item.shoe.price }}</p>
+          <p class="text-sm text-gray-600 mt-1">🕒 14 days return available</p>
+        </div>
+      </div>
+
+      <hr class="my-6">
+    {% endfor %}
+
+    <!-- ✅ Grand Total & Place Order Button -->
+    <div class="text-right mt-6">
+      <p class="text-xl font-bold">Total: ₹{{ total }}</p>
+      <a href="{% url 'checkout' %}">
+        <button class="bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700">
+          Place Order
+        </button>
+      </a>
+    </div>
+
+  {% else %}
+    <p class="text-gray-600 text-lg">Your cart is empty.</p>
+  {% endif %}
+</div>
+{% endblock %}

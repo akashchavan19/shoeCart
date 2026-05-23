@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="max-w-4xl mx-auto mt-8">
+    <h2 class="text-2xl font-semibold mb-4">Search Results</h2>
+    {% if shoes %}
+      <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        {% for shoe in shoes %}
+          <li class="bg-white p-4 rounded shadow">
+            <img src="{{ shoe.image.url }}" class="h-40 w-full object-cover mb-2">
+            <h3 class="font-bold">{{ shoe.name }}</h3>
+            <p>₹{{ shoe.price }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="text-gray-600">No shoes found.</p>
+    {% endif %}
+  </div>
+{% endblock %}

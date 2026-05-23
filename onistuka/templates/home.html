@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- HERO SECTION -->
+<section class="h-screen relative overflow-hidden">
+  
+  <!-- ✅ Background image -->
+  <div class="absolute inset-0 bg-cover bg-center opacity-80"
+       style="background-image: url('{% static "images/hero-shoe.jpg" %}');">
+  </div>
+
+  <!-- ✅ Foreground content over the background -->
+  <div class="relative z-10 flex flex-col items-center justify-center h-full text-center px-6">
+    <h1 class="text-5xl md:text-6xl font-bold mb-4">Welcome to Onistuka</h1>
+    <p class="text-xl md:text-2xl max-w-2xl">
+      Discover handcrafted, authentic, and bold shoes made to stand out.
+    </p>
+  </div>
+</section>
+
+<!-- ABOUT US SECTION -->
+<section class="bg-white py-20 px-8 md:px-20">
+  <h2 class="text-4xl font-bold text-center mb-8">Why Onistuka?</h2>
+  <p class="text-lg text-gray-700 text-center max-w-4xl mx-auto leading-relaxed">
+    At Onistuka, we design shoes that combine tradition with technology.
+    Each pair is handcrafted by expert shoemakers and quality-tested for durability and style.
+    <br><br>
+    Our goal is to deliver unmatched comfort and timeless fashion, ensuring your steps always stand out.
+  </p>
+</section>
+{% endblock %}

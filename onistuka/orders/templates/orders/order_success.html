@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center mt-16">
+  <h1 class="text-3xl font-bold text-green-600">🎉 Order Placed Successfully!</h1>
+  <p class="mt-4 text-lg text-gray-700">Your shoes are on their way.</p>
+  <p class="mt-2 text-gray-600">We'll deliver it to your selected address.</p>
+
+  <a href="{% url 'home' %}" class="mt-6 inline-block bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">
+    Back to Home
+  </a>
+</div>
+{% endblock %}
